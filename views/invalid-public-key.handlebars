@@ -1,0 +1,24 @@
+<script type="module">
+import {
+    jsonUtilsObject2String_four_spaces
+} from "./json-utils.js";
+
+const Q_x_hex = "{{Q_x_hex}}";
+const Q_y_hex = "{{Q_y_hex}}";
+const invalidPubKey = {Q_x_hex, Q_y_hex};
+const invalidPubKey_string_four_spaces = jsonUtilsObject2String_four_spaces(invalidPubKey_object)
+const invalidPubKey_div = document.querySelector("#invalidPubKey_div");
+invalidPubKey_div.innerHTML = "<pre>" + invalidPubKey_string_four_spaces + "</pre>";
+
+</script>
+
+<h1>Public key could not be validated</h1>
+
+<p>A new issuer keypair was generated, but the new public key could
+not be validated by the Trust Registry.  </p>
+
+<p>Here is the public key that was found to be invalid:</p>
+
+<div id="invalidPubKey_div"></div>
+
+<p><a href="/">Go to the administrator's home page</a></p>

@@ -1,0 +1,22 @@
+<script type="module">
+import {
+    jsonUtilsHex2String_four_spaces
+} from "./json-utils.js";
+
+const listDiv = document.querySelector("#list_div");
+
+const list_hex = "{{list_hex}}";
+const list_string_four_spaces = jsonUtilsHex2String_four_spaces(list_hex);
+if (list_string_four_spaces == "[]") {
+    listDiv.innerHTML = "<h3>There are no driver records</h3>";
+}
+else {
+    const list_ui = list_string_four_spaces;
+    listDiv.innerHTML = "<h1>List of driver records</h1>" + "<pre>" + list_ui + "</pre>";
+};
+
+</script>
+
+<div id="list_div"></div>
+
+<p><a href="/">Go to the administrator's home page</a></p>

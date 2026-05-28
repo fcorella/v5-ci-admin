@@ -1,0 +1,18 @@
+{
+    "type": "module",
+    "name": "v5-ci-admin",
+    "version": "1.0.0",
+    "description": "Plays the role of internal server of RSTA data center",
+    "main": "demo-3951.mjs",
+    "author": "Francisco Corella (https://pomcor.com)",
+    "license": "ISC",
+    "dependencies": {
+        "axios": "^1.16.1",
+        "body-parser": "^2.2.2",
+        "express": "^5.2.1",
+        "express-handlebars": "^8.0.3",
+        "mongodb": "^7.2.0",
+        "pjcl": "^1.0.1",
+        "qrcode": "^1.5.4"
+    }
+}

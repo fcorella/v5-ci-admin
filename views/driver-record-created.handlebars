@@ -1,0 +1,56 @@
+<script type="module">
+import {
+    jsonUtilsHex2String_four_spaces
+} from "./json-utils.js";
+
+const driverRecord_hex = "{{driverRecord_hex}}";
+const driverRecord_string_four_spaces = jsonUtilsHex2String_four_spaces(driverRecord_hex)
+.replace(/^\s*(\{|\})\s*$/mg, '')
+.replace(/:\s*\{/g, ':')
+.replace(/createdAt/g, 'Created at')
+.replace(/retrievalToken/g, 'Retrieval token')
+.replace(/attributes/g, 'Attributes')
+.replace(/dlNumber/g, 'Driver\'s license number')
+.replace(/expiration/g, 'Expiration')
+.replace(/name/g, 'Name') 
+.replace(/dateOfBirth/g, 'Date of birth') 
+.replace(/address/g, 'Address')
+.replace(/permitType/g, 'Permit type');
+const driverRecord_div = document.querySelector("#driverRecord_div");
+driverRecord_div.innerHTML = "<pre>" + driverRecord_string_four_spaces + "</pre>";
+
+const credentialIssuanceURL = "https://v5-ci.pomcor.com/retrieve-record/{{retrievalToken}}";
+const encodedCredentialIssuanceURL = "https%3A%2F%2Fv5-ci.pomcor.com%2Fretrieve-record%2F{{retrievalToken}}";
+
+const pathUrl = "/generateQR?credentialIssuanceURL=" + credentialIssuanceURL;
+const mailtoUrl = "mailto:{{email}}?subject=Credential%20issuance%20link&body=" + encodedCredentialIssuanceURL;
+
+document.getElementById("mailto-link").href = mailtoUrl;
+document.getElementById("path-link").href = pathUrl;
+document.getElementById("credential-issuance-url").innerHTML = credentialIssuanceURL;
+
+</script>
+
+<h1>Driver record created</h1>
+
+<p>The following driver record has been created.  </p>
+
+<div id="driverRecord_div"></div>
+
+<p>You may now:  </p>
+
+<ul>
+
+<li><a id="path-link">generate a QR code</a>
+to be scanned by the driver with a URL for creating a credential with these attributes, or</li>
+
+<li><a id="mailto-link">create a message to the driver with the URL,
+which will be displayed by your default mailto handler.</li>
+
+</ul>
+
+<p>Here is the URL:</p>
+
+<p><pre><scan id="credential-issuance-url"></scan></pre></p>
+
+<p><a href="/">Go to the administrator's home page</a></p>

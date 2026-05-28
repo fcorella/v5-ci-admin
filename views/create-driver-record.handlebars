@@ -1,0 +1,138 @@
+<script type="module">
+import {
+    jsonUtilsObject2Hex
+} from "./json-utils.js";
+
+const retrievalToken = "{{retrievalToken}}";
+const dlNumber = "{{dlNumber}}";
+const issuance = "{{issuance}}";
+const expiration = "{{expiration}}";
+const issuer = "{{issuer}}";
+
+// checking only for missing attibutes, not data format, for now;
+// then assembling driver record before submission
+//
+function beforeSubmit(event) {
+
+    let s = "";
+
+    const given_name_elt = document.getElementById("given_name");
+    const given_name = given_name_elt.value.replace(/^\s+/,"").replace(/\s+$/,"").replace(/\s+/," ");
+    if (given_name == "") {
+        s += "Please enter the family name of the driver<br>";
+    }
+
+    const family_name_elt = document.getElementById("family_name");
+    const family_name = family_name_elt.value.replace(/^\s+/,"").replace(/\s+$/,"").replace(/\s+/," ");
+    if (family_name == "") {
+        s += "Please enter the family name of the driver<br>";
+    }
+
+    const dateOfBirth_elt = document.getElementById("dateOfBirth");
+    const dateOfBirth = dateOfBirth_elt.value.replace(/^\s+/,"").replace(/\s+$/,"").replace(/\s+/," ");
+    if (dateOfBirth == "") {
+        s += "Please enter the driver's date of birth as YYYY-MM-DD<br>";
+    }
+
+    const address_elt = document.getElementById("address");
+    const address = address_elt.value.replace(/^\s+/,"").replace(/\s+$/,"").replace(/\s+/," ");
+    if (address == "") {
+        s += "Please enter the driver's address<br>";
+    }
+
+    const permitType_elt = document.getElementById("permitType");
+    const permitType = permitType_elt.value;
+
+    const email_elt = document.getElementById("email");
+    const email = email_elt.value.replace(/^\s+/,"").replace(/\s+$/,"").replace(/\s+/," ");
+    if (email == "") {
+        s += "Please enter the driver's email (for sending the credential)<br>";
+    }
+
+    if (s) {
+        document.getElementById("form-error").innerHTML = s;
+        event.preventDefault();
+    }
+    else {
+        const driverRecord_object = { // using https://ui.dev/shorthand-properties
+	    createdAt: new Date(),
+            retrievalToken, // came from backend above
+	    attributes: {
+	        issuing_authority: issuer,
+	    	document_number: dlNumber, // came from backend above
+    	        issue_date: issuance, // came from backend above
+    	        expiry_date: expiration, // came from backend above
+	        given_name,
+		family_name,
+	        birth_date: dateOfBirth,
+	        resident_address: address,
+	        driving_privileges: permitType
+	    }
+        };
+	const driverRecord_hex = jsonUtilsObject2Hex(driverRecord_object);
+	const driverRecord_elt = document.getElementById("driverRecord_hex");
+	driverRecord_elt.value = driverRecord_hex;
+    }
+}
+
+document.querySelector("#form").addEventListener("submit", (event) => beforeSubmit(event));
+  
+</script>
+
+<h1>Driver record creation page</h1>
+
+<p>Fill in the attributes validated during the driver&apos;s visit to take
+the driver&apos;s exam.  The driver&apos;s license number and expiration date, and the
+digital credential retrieval token will be added automatically.
+Also, provide an email address for sending a credential issuance link to the driver.x</p>
+
+<p>
+<span style="color: red" id="form-error"></span>
+</p>
+
+<p>
+<form id="form" action="/add-driver-record-to-list" method="post">
+    <label for="given_name">Given name of the driver:</label>
+    &nbsp;
+    <input type="text" id="given_name">
+    <br>
+    <br>
+    <label for="family_name">Family name of the driver:</label>
+    &nbsp;
+    <input type="text" id="family_name">
+    <br>
+    <br>
+    <label for="dateofBirth">Driver&apos;s date of birth (YYYY-MM-DD):</label>
+    &nbsp;
+    <input type="text" id="dateOfBirth">
+    <br>
+    <br>
+    <label for="address">Driver&apos;s address:</label>
+    &nbsp;
+    <input type="text" id="address">
+    <br>
+    <br>
+    <label for="permitType">Permit type:</label>
+    &nbsp;
+    <select id="permitType">
+    <option value="Light vehicle">Light vehicle</option>
+    <option value="Heavy vehicle">Heavy vehicle</option>
+    <option value="Two-wheeler">Two-wheeler</option>
+    <option value="Taxi">Taxi</option>
+    </select>
+    <br>
+    <br>
+    <label for="email">Driver&apos;s email (for sending the credential):</label>
+    &nbsp;
+    <input type="text" name="email" id="email">
+    <br>
+    <br>
+    <input type="hidden" name="driverRecord_hex" id="driverRecord_hex">
+    <br>
+    <input type="submit" value="Create driver record">
+    <br>
+    <br>
+</form> 
+</p>
+
+<p><a href="/">Go to the administrator's home page</a></p>

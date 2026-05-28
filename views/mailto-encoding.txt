@@ -1,0 +1,7 @@
+const mailtoUrl = `mailto:{{email}}?subject=${encodedSubject}&body=${encodedBody}`;
+const credentialIssuanceURL = `https://v5-ci.pomcor.com/retrieve-record?retrievalToken=${retrievalToken}`;
+
+const mailtoUrl =
+"mailto:{{email}}?subject=Credential%20issuance%20link&body=" +
+"https%3A%2F%2Fv5-ci.pomcor.com%2Fretrieve-record%3FretrievalToken%3D{{retrievalToken}}";
+
